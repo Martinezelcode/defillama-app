@@ -144,7 +144,7 @@ export const defaultToolsAndFooterLinks = {
 }
 
 export const navLinks: ILinks = {
-	DeFi: {
+	   DeFi: {
 		main: [
 			{ name: 'Overview', path: '/' },
 			{ name: 'Chains', path: '/chains' },
@@ -276,11 +276,7 @@ export const navLinks: ILinks = {
 		icon: <Icon name="database" height={16} width={16} />,
 		newTag: true
 	},
-	'CEX Transparency': {
-		main: [],
-		...defaultToolsAndFooterLinks,
-		icon: <Icon name="book-open" height={16} width={16} />
-	},
+	   // Removed 'CEX Transparency'
 	Unlocks: {
 		main: [
 			{ name: 'Overview', path: '/unlocks' },
@@ -314,26 +310,10 @@ export const navLinks: ILinks = {
 		...defaultToolsAndFooterLinks,
 		icon: <Icon name="image" height={16} width={16} />
 	},
-	Hacks: {
-		main: [],
-		...defaultToolsAndFooterLinks,
-		icon: <Icon name="shield-off" height={16} width={16} />
-	},
-	'ETH Liquid Staking': {
-		main: [],
-		...defaultToolsAndFooterLinks,
-		icon: <Icon name="layers" height={16} width={16} />
-	},
-	ETFs: {
-		main: [],
-		...defaultToolsAndFooterLinks,
-		icon: <Icon name="trending-up" height={16} width={16} />
-	},
-	'Narrative Tracker': {
-		main: [],
-		...defaultToolsAndFooterLinks,
-		icon: <Icon name="eye" height={16} width={16} />
-	},
+	   // Removed 'Hacks'
+	   // Removed 'ETH Liquid Staking'
+	   // Removed 'ETFs'
+	   // Removed 'Narrative Tracker'
 	Bridges: {
 		main: [
 			{ name: 'Overview', path: '/bridges' },
@@ -343,28 +323,11 @@ export const navLinks: ILinks = {
 		...defaultToolsAndFooterLinks,
 		icon: <Icon name="shuffle" height={16} width={16} />
 	},
-	Governance: {
-		main: [],
-		...defaultToolsAndFooterLinks,
-		icon: <Icon name="file-text" height={16} width={16} />
-	},
-	Liquidations: {
-		main: [],
-		...defaultToolsAndFooterLinks,
-		icon: <Icon name="droplet" height={16} width={16} />
-	}
+	   // Removed 'Governance'
+	   // Removed 'Liquidations'
 }
 
 export const linksWithNoSubMenu = [
-	{ name: 'Liquidations', url: '/liquidations/eth' },
-	{ name: 'Hacks', url: '/hacks' },
-	{ name: 'Governance', url: '/governance' },
-	{ name: 'CEX Transparency', url: '/cexs' },
-	{ name: 'DefiLlama Swap', url: 'https://swap.defillama.com/', external: true },
-	{ name: 'LlamaFeed', url: 'https://llamafeed.io/', external: true },
-	{ name: 'ETH Liquid Staking', url: '/lst' },
-	{ name: 'ETFs', url: '/etfs' },
-	{ name: 'Pro API', url: '/pro-api' },
-	{ name: 'Narrative Tracker', url: '/narrative-tracker' },
-	{ name: 'Pro Dashboard', url: '/pro' }
+	   // Removed: Liquidations, Hacks, Governance, CEX Transparency, DefiLlama Swap, LlamaFeed, ETH Liquid Staking, ETFs, Narrative Tracker
+	   // and Pro Dashboard, Pro API
 ]

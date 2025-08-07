@@ -16,14 +16,9 @@ export const MobileNav = React.memo(function MobileNav() {
 		<nav className="flex items-center z-10 gap-2 py-3 px-4 bg-[linear-gradient(168deg,#344179_3.98%,#445ed0_100%)] lg:hidden">
 			<BasicLink href="/" className="shrink-0 mr-auto">
 				<span className="sr-only">Navigate to Home Page</span>
-				<img
-					src="/defillama-press-kit/defi/PNG/defillama.png"
-					alt=""
-					height={36}
-					width={105}
-					className="object-contain object-left mr-auto"
-					fetchPriority="high"
-				/>
+			   <div className="object-contain object-left mr-auto font-bold text-xl text-[#344179] dark:text-white select-none" style={{height: 36, width: 105, display: 'flex', alignItems: 'center'}}>
+				   CultureGraph
+			   </div>
 			</BasicLink>
 
 			{!router.pathname.startsWith('/yield') && !router.pathname.startsWith('/raises') ? (
