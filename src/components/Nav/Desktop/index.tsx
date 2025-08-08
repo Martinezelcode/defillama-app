@@ -29,7 +29,7 @@ export const DesktopNav = React.memo(function DesktopNav() {
 			</BasicLink>
 
 			<div className="overflow-y-auto pb-32 no-scrollbar">
-				<p className="text-xs opacity-65 mb-1">Dashboards</p>
+				<p className="text-xs opacity-65 mb-1">Creators Graph</p>
 
 				{Object.keys(navLinks).map((mainLink) => (
 					<SubMenu key={mainLink} name={mainLink} />
@@ -159,7 +159,7 @@ export const DesktopNav = React.memo(function DesktopNav() {
 							className="-ml-[6px] rounded-lg flex items-center justify-center gap-2 bg-[#5C5CF9]/10 hover:bg-[#5C5CF9]/20 text-[#5C5CF9] p-1 text-sm font-medium transition-colors duration-200"
 						>
 							<Icon name="users" className="w-4 h-4" />
-							Sign In / Subscribe
+							Connect Wallet
 						</BasicLink>
 					)}
 					<ThemeSwitch />

@@ -11,8 +11,8 @@ import {
 	DataZoomComponent
 } from 'echarts/components'
 import { useDarkModeManager } from '~/contexts/LocalStorage'
-import logoLight from '~/public/defillama-press-kit/defi/PNG/defillama-light-neutral.png'
-import logoDark from '~/public/defillama-press-kit/defi/PNG/defillama-dark-neutral.png'
+import logoLight from '/public/llama.png'
+import logoDark from '/public/llama.png'
 import type { ICollectionScatterChartProps } from './types'
 import { useMedia } from '~/hooks/useMedia'
 import { formatTooltipChartDate } from '~/components/ECharts/useDefaults'

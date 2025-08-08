@@ -1,5 +1,5 @@
 import { forwardRef } from 'react'
-import { defaultToolsAndFooterLinks, linksWithNoSubMenu, navLinks } from '../Links'
+import { toolsAndFooterLinks, linksWithNoSubMenu, navLinks } from '../Links'
 import { isActiveCategory } from '../utils'
 import { useRouter } from 'next/router'
 import { Icon } from '~/components/Icon'
@@ -77,5 +77,8 @@ const isActive = ({ pathname, category }: { pathname: string; category: string }
 	return isActiveCategory(pathname, category)
 }
 
-const isDefaultLink = (pathname) =>
-	[...defaultToolsAndFooterLinks.tools, ...defaultToolsAndFooterLinks.footer].map((x) => x.path).includes(pathname)
+const isDefaultLink = (pathname: string) =>
+	[...toolsAndFooterLinks.tools, ...toolsAndFooterLinks.footer]
+		.map((x) => (typeof (x as any).path === 'string' ? (x as any).path : undefined))
+		.filter((p): p is string => !!p)
+		.includes(pathname)
