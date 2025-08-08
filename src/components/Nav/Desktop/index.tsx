@@ -23,26 +23,13 @@ export const DesktopNav = React.memo(function DesktopNav() {
 		<nav className="z-10 fixed top-0 bottom-0 left-0 h-screen overflow-y-auto bg-(--app-bg) hidden lg:flex flex-col w-[244px] gap-1 p-4 pl-0 *:pl-4 no-scrollbar">
 			<BasicLink href="/" className="shrink-0">
 				<span className="sr-only">Navigate to Home Page</span>
-				<img
-					src="/defillama-press-kit/defi/PNG/defillama.png"
-					height={53}
-					width={155}
-					className="object-contain object-left mr-auto mb-4 hidden dark:block"
-					alt=""
-					fetchPriority="high"
-				/>
-				<img
-					src="/defillama-press-kit/defi/PNG/defillama-dark.png"
-					height={53}
-					width={155}
-					className="object-contain object-left mr-auto mb-4 dark:hidden"
-					alt=""
-					fetchPriority="high"
-				/>
+			   <div className="object-contain object-left mr-auto mb-4 font-bold text-2xl text-[#344179] dark:text-white select-none" style={{height: 53, width: 155, display: 'flex', alignItems: 'center'}}>
+				   BuidlGraph
+			   </div>
 			</BasicLink>
 
 			<div className="overflow-y-auto pb-32 no-scrollbar">
-				<p className="text-xs opacity-65 mb-1">Dashboards</p>
+				<p className="text-xs opacity-65 mb-1">Creators Graph</p>
 
 				{Object.keys(navLinks).map((mainLink) => (
 					<SubMenu key={mainLink} name={mainLink} />
@@ -172,7 +159,7 @@ export const DesktopNav = React.memo(function DesktopNav() {
 							className="-ml-[6px] rounded-lg flex items-center justify-center gap-2 bg-[#5C5CF9]/10 hover:bg-[#5C5CF9]/20 text-[#5C5CF9] p-1 text-sm font-medium transition-colors duration-200"
 						>
 							<Icon name="users" className="w-4 h-4" />
-							Sign In / Subscribe
+							Connect Wallet
 						</BasicLink>
 					)}
 					<ThemeSwitch />

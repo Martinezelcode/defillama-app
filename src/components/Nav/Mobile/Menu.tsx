@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, Fragment, forwardRef } from 'react'
-import { linksWithNoSubMenu, navLinks, defaultToolsAndFooterLinks } from '../Links'
+import { linksWithNoSubMenu, navLinks, toolsAndFooterLinks } from '../Links'
 import { isActiveCategory } from '../utils'
 import { useYieldApp } from '~/hooks'
 import { useRouter } from 'next/router'
@@ -15,7 +15,7 @@ export function Menu() {
 	const router = useRouter()
 	const isYieldApp = useYieldApp()
 	const { isAuthenticated, user, logout } = useAuthContext()
-	const commonLinks = isYieldApp ? navLinks['Yields'] : navLinks['DeFi']
+	const commonLinks = (isYieldApp ? navLinks['Yields'] : navLinks['DeFi']) ?? navLinks['DeFi']
 
 	useEffect(() => {
 		function handleClick(e) {
@@ -162,8 +162,8 @@ const isActive = ({ pathname, category }: { pathname: string; category: string }
 	return isActiveCategory(pathname, category)
 }
 
-const isDefaultLink = (pathname) =>
-	[...defaultToolsAndFooterLinks.tools, ...defaultToolsAndFooterLinks.footer].map((x) => x.path).includes(pathname)
+const isDefaultLink = (pathname: string) =>
+	[...toolsAndFooterLinks.tools, ...toolsAndFooterLinks.footer].map((x) => 'path' in x && x.path).includes(pathname)
 
 const SubMenu = forwardRef<HTMLDetailsElement, { name: string }>(function Menu({ name }, ref) {
 	const noSubMenu = linksWithNoSubMenu.find((x) => x.name === name)
@@ -173,9 +173,9 @@ const SubMenu = forwardRef<HTMLDetailsElement, { name: string }>(function Menu({
 	if (noSubMenu || (name === 'Yields' && !active)) {
 		return (
 			<BasicLink
-				href={noSubMenu?.url ?? '/yields'}
-				target={noSubMenu?.external && '_blank'}
-				data-linkactive={(noSubMenu?.url ?? '/yields') === router.pathname}
+				href={noSubMenu?.path ?? '/yields'}
+				target={noSubMenu ? undefined : '_blank'}
+				data-linkactive={(noSubMenu?.path ?? '/yields') === router.pathname}
 				className="rounded-md data-[linkactive=true]:bg-(--link-active-bg) data-[linkactive=true]:text-white p-3"
 			>
 				{name}

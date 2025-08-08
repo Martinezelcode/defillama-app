@@ -1,10 +1,25 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Poppins Rounded';
+  src: url('/PoppinsRounded-Rounded.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-	--font-inter: Inter var, sans-serif;
-	--font-jetbrains: JetBrains Mono, monospace;
+	   --font-poppins: 'Poppins Rounded', 'Poppins', 'Inter var', 'Inter', Arial, sans-serif;
+	   --font-inter: Inter var, sans-serif;
+	   --font-jetbrains: JetBrains Mono, monospace;
+}
+
+@layer base {
+  html, body, #__next {
+	font-family: var(--font-poppins) !important;
+	}
 
 	--animate-loader: loader 800ms linear infinite;
 	--animate-wiggle: wiggle 300ms ease-out;
