@@ -155,7 +155,7 @@ export const SEO = ({
 			<meta property="og:title" content={pageTitle} />
 			<meta property="og:type" content="website" />
 			<meta property="og:url" content={windowURL} />
-			<meta property="og:site_name" content="DefiLlama" />
+			<meta property="og:site_name" content="Creat" />
 			<meta
 				property="og:description"
 				content={pageDescription}

@@ -32,7 +32,25 @@ export interface ILinks {
 	}
 }
 
-const toolsLinks: Array<IFooterLink | IButtonLink> = [
+export const toolsLinks: Array<IFooterLink | IButtonLink> = [
+	   {
+		   name: 'Zora',
+		   path: '/zora',
+		   external: false,
+		   icon: <img src="/icons/zora.svg" alt="Zora" className="w-4 h-4" />
+	   },
+	   {
+		   name: 'Base',
+		   path: '/base',
+		   external: false,
+		   icon: <img src="/icons/base.svg" alt="Base" className="w-4 h-4" />
+	   },
+	   {
+		   name: 'Farcaster',
+		   path: '/farcaster',
+		   external: false,
+		   icon: <img src="/icons/farcaster.svg" alt="Farcaster" className="w-4 h-4" />
+	   },
 	   {
 		   name: 'Support',
 		   path: '/support',

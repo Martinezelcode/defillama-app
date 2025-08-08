@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useRouter } from 'next/router'
 import { useYieldApp } from '~/hooks'
-import { navLinks } from '../Links'
+import { navLinks, toolsLinks } from '../Links'
 import { ThemeSwitch } from '../ThemeSwitch'
 import { SubMenu } from './SubMenu'
 import { NewTag } from '../NewTag'
@@ -29,11 +29,30 @@ export const DesktopNav = React.memo(function DesktopNav() {
 			</BasicLink>
 
 			<div className="overflow-y-auto pb-32 no-scrollbar">
-				<p className="text-xs opacity-65 mb-1">Creators Graph</p>
+				<div>
+					<p className="text-xs opacity-65 mb-3">Tools</p>
+					{toolsLinks.map((link) => (
+						<BasicLink
+							key={link.name}
+							href={link.path}
+							className="flex items-center gap-2 py-2 rounded-md hover:bg-(--btn-hover-bg) focus-visible:bg-(--btn-hover-bg)"
+							target={link.external ? "_blank" : undefined}
+							rel={link.external ? "noopener noreferrer" : undefined}
+						>
+							{link.icon}
+							<span>{link.name}</span>
+							{link.newTag && <span className="text-xs text-(--blue)">NEW</span>}
+						</BasicLink>
+					))}
+				</div>
 
-				{Object.keys(navLinks).map((mainLink) => (
-					<SubMenu key={mainLink} name={mainLink} />
-				))}
+				<div className="mt-6">
+					<p className="text-xs opacity-65 mb-1">Creators Graph</p>
+
+					{Object.keys(navLinks).map((mainLink) => (
+						<SubMenu key={mainLink} name={mainLink} />
+					))}
+				</div>
 
 				<hr className="border-black/20 dark:border-white/20 my-4" />
 

@@ -4,10 +4,12 @@ import { IBaseSearchProps, ICommonSearchProps, SETS } from '../types'
 import { useInstantSearch, useSearchBox } from 'react-instantsearch'
 import { SearchV2 } from '../InstantSearch'
 import { useIsClient } from '~/hooks'
-import { useCallback, useMemo } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { tvlOptions } from '~/components/Filters/options'
 import { useProtocolsFilterState } from '~/components/Filters/useProtocolFilterState'
 import { Select } from '~/components/Select'
+import { Icon } from '~/components/Icon'
+import { useDarkModeManager } from '~/contexts/LocalStorage'
 
 interface IProtocolsChainsSearch extends ICommonSearchProps {
 	includedSets?: SETS[]
@@ -76,53 +78,42 @@ const Search = ({ hideFilters = false, options, ...props }: IProtocolsChainsSear
 }
 
 const TvlOptions = ({ options }: { options?: { name: string; key: string }[] }) => {
-	const router = useRouter()
+	const [isConnected, setIsConnected] = useState(false)
+	const [darkMode, toggleDarkMode] = useDarkModeManager()
 
-	const finalTvlOptions = useMemo(() => {
-		return options || tvlOptions
-	}, [options])
-
-	const { selectedValues, setSelectedValues } = useProtocolsFilterState(finalTvlOptions)
-
-	if (router.pathname?.includes('/protocol/')) {
-		if (!finalTvlOptions || finalTvlOptions.length === 0) return null
-		const hasFees = finalTvlOptions.find((o) => ['bribes', 'tokentax'].includes(o.key))
-		return (
-			<>
-				<Select
-					allValues={finalTvlOptions}
-					selectedValues={selectedValues}
-					setSelectedValues={setSelectedValues}
-					selectOnlyOne={(newOption) => {
-						setSelectedValues([newOption])
-					}}
-					label={hasFees ? 'Include in TVL, Fees' : 'Include in TVL'}
-					triggerProps={{
-						className:
-							'flex items-center gap-2 py-2 px-3 text-xs rounded-md cursor-pointer flex-nowrap bg-[#E2E2E2] dark:bg-[#181A1C]'
-					}}
-					placement="bottom-end"
-				/>
-			</>
-		)
+	const handleConnect = async () => {
+		// Add your wallet connection logic here
+		setIsConnected(!isConnected) // Toggle for demo, replace with actual wallet connection
 	}
 
 	return (
-		<>
-			<Select
-				allValues={finalTvlOptions}
-				selectedValues={selectedValues}
-				setSelectedValues={setSelectedValues}
-				selectOnlyOne={(newOption) => {
-					setSelectedValues([newOption])
-				}}
-				label="Include in TVL"
-				triggerProps={{
-					className:
-						'flex items-center gap-2 py-2 px-3 text-xs rounded-md cursor-pointer flex-nowrap bg-[#E2E2E2] dark:bg-[#181A1C]'
-				}}
-				placement="bottom-end"
-			/>
-		</>
+		<div className="flex items-center gap-4">
+			<button
+				onClick={toggleDarkMode}
+				className="flex items-center gap-2"
+			>
+				<Icon
+					name="sun"
+					height={20}
+					width={20}
+					data-active={!darkMode}
+					className="opacity-40 data-[active=true]:opacity-80 hover:opacity-100"
+				/>
+				<span>{' / '}</span>
+				<Icon
+					name="moon"
+					height={20}
+					width={20}
+					data-active={darkMode}
+					className="opacity-40 data-[active=true]:opacity-80 hover:opacity-100"
+				/>
+			</button>
+			<button
+				onClick={handleConnect}
+				className="flex items-center gap-2 py-2 px-3 text-xs rounded-md cursor-pointer flex-nowrap bg-[#E2E2E2] dark:bg-[#181A1C] hover:bg-opacity-80 transition-colors"
+			>
+				{isConnected ? 'Connected' : 'Connect Wallet'}
+			</button>
+		</div>
 	)
 }
